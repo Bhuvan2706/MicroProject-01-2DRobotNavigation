@@ -5,6 +5,16 @@ The robot plans a path around obstacles on an occupancy grid with BFS, DFS, Dijk
 
 ![Paths and explored cells of BFS, DFS, Dijkstra and A* on the same map](results/algorithm_comparison.png)
 
+## Project Evolution
+
+This project grows version by version from a basic idea. Each version is kept in its own branch, and `main` always has the newest one.
+
+| Version | What it adds | Code |
+| ------- | ------------ | ---- |
+| V1 | Robot moves in a straight line to a target | [feature/v1-basic-navigation](https://github.com/Bhuvan2706/MicroProject-01-2DRobotNavigation/tree/feature/v1-basic-navigation) |
+| V2 | Path planning around obstacles with BFS, DFS, Dijkstra, and A* | [feature/v2-path-planning](https://github.com/Bhuvan2706/MicroProject-01-2DRobotNavigation/tree/feature/v2-path-planning) |
+| V3 | Localization with a Kalman filter, EKF, and particle filter | Planned |
+
 ## Features
 
 **Version 2: path planning**
