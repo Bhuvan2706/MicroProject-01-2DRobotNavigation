@@ -40,3 +40,20 @@ def has_reached_target(robot_pos, target_pos, threshold=0.1):
     distance = calculate_distance(robot_pos, target_pos)
     
     return distance <= threshold
+
+def follow_path(path, step_size=0.5):
+
+    if len(path) == 0:
+        raise ValueError("Path must not be empty.")
+
+    robot_pos = np.array(path[0], dtype=float)
+    trajectory = [robot_pos.copy()]
+
+    for waypoint in path[1:]:
+        target_pos = np.array(waypoint, dtype=float)
+
+        while not has_reached_target(robot_pos, target_pos, threshold=1e-9):
+            robot_pos = move_robot(robot_pos, target_pos, step_size=step_size)
+            trajectory.append(robot_pos.copy())
+
+    return trajectory
