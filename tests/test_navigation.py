@@ -7,7 +7,8 @@ from src.navigation import (
     calculate_distance,
     calculate_direction,
     move_robot,
-    has_reached_target
+    has_reached_target,
+    follow_path
 )
 
 
@@ -99,3 +100,35 @@ def test_invalid_threshold():
         has_reached_target(
             robot_pos, target_pos, threshold=-1.0
         )
+
+
+@pytest.mark.parametrize("step_size", [0.3, 0.5, 1.0, 5.0])
+def test_follow_path_visits_every_waypoint(step_size):
+    path = [(0, 0), (1, 0), (1, 1), (1, 2)]
+
+    trajectory = follow_path(path, step_size=step_size)
+
+    np.testing.assert_allclose(trajectory[0], path[0])
+    np.testing.assert_allclose(trajectory[-1], path[-1])
+    for waypoint in path:
+        assert any(np.allclose(position, waypoint) for position in trajectory)
+
+
+def test_follow_path_respects_step_size():
+    trajectory = follow_path([(0, 0), (1, 0), (1, 1)], step_size=0.3)
+
+    steps = np.linalg.norm(np.diff(trajectory, axis=0), axis=1)
+
+    assert np.all(steps <= 0.3 + 1e-9)
+
+
+def test_follow_path_with_single_position():
+    trajectory = follow_path([(2, 3)])
+
+    assert len(trajectory) == 1
+    np.testing.assert_allclose(trajectory[0], [2.0, 3.0])
+
+
+def test_follow_empty_path():
+    with pytest.raises(ValueError):
+        follow_path([])
